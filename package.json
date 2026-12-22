@@ -1,0 +1,17 @@
+{
+  "name": "five-letters",
+  "version": "1.0.0",
+  "description": "Five Letters — a five-letter word puzzle game in the Five Dice collection. Built with zero build step using native ES modules.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/scoring.test.js tests/state.test.js",
+    "check": "node --check src/app.js && node --check src/game/words.js && node --check src/game/scoring.js && node --check src/game/state.js"
+  },
+  "keywords": [
+    "five-letters",
+    "five-dice-collection",
+    "word-game",
+    "browser-game"
+  ],
+  "license": "MIT"
+}

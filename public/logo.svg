@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Five Letters logo mark">
+  <rect x="4" y="4" width="112" height="112" rx="26" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <!-- Top row: 3 stylized rounded letter tiles matching Five Dice geometry -->
+  <rect x="15" y="25" width="26" height="26" rx="6" fill="#10B981"/>
+  <rect x="21" y="34" width="14" height="8" rx="2" fill="#0F172A" opacity="0.22"/>
+  <rect x="47" y="25" width="26" height="26" rx="6" fill="#F8FAFC"/>
+  <rect x="53" y="34" width="14" height="8" rx="2" fill="#0F172A" opacity="0.18"/>
+  <rect x="79" y="25" width="26" height="26" rx="6" fill="#F59E0B"/>
+  <rect x="85" y="34" width="14" height="8" rx="2" fill="#0F172A" opacity="0.22"/>
+  <!-- Bottom row: 2 centered stylized rounded letter tiles -->
+  <rect x="31" y="61" width="26" height="26" rx="6" fill="#F8FAFC"/>
+  <rect x="37" y="70" width="14" height="8" rx="2" fill="#0F172A" opacity="0.18"/>
+  <rect x="63" y="61" width="26" height="26" rx="6" fill="#10B981"/>
+  <rect x="69" y="70" width="14" height="8" rx="2" fill="#0F172A" opacity="0.22"/>
+  <!-- Subtle accent bar beneath tile cluster -->
+  <rect x="36" y="96" width="48" height="4" rx="2" fill="#334155"/>
+  <rect x="36" y="96" width="20" height="4" rx="2" fill="#10B981"/>
+  <rect x="60" y="96" width="12" height="4" rx="2" fill="#F59E0B"/>
+</svg>
