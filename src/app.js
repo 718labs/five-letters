@@ -1,4 +1,4 @@
-import './pwa.js?v=20261223-a6e2fac';
+import './pwa.js?v=20261223-c458d38';
 /**
  * Five Letters — Main UI Controller (Five Dice Collection)
  * Pure ES module with zero build step.
@@ -599,6 +599,16 @@ function renderRules() {
             <span class="badge badge-crimson mono">Miss = 0</span>
           </div>
         </div>
+      </section>
+
+      <section class="card stack">
+        <h2 class="h2" style="margin:0;">Install on your phone</h2>
+        <ul style="margin:0;padding-left:20px;color:var(--color-muted);display:flex;flex-direction:column;gap:8px;">
+          <li><strong>Android:</strong> Tap <strong>Install app</strong> when it appears, or open the browser menu and choose <strong>Install app</strong>.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.</li>
+          <li><strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar.</li>
+        </ul>
+        <p style="margin:0;color:var(--color-muted);">Installed, the game opens full-screen and works offline. Your stats stay on this device.</p>
       </section>
     </main>
   `;

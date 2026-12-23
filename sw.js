@@ -1,14 +1,14 @@
 // five-letters service worker. Cache version is tied to the asset version in
-// index.html (?v=20261223-a6e2fac); bump both together on CSS/JS changes.
-const CACHE = "five-letters-20261223-a6e2fac";
+// index.html (?v=20261223-c458d38); bump both together on CSS/JS changes.
+const CACHE = "five-letters-20261223-c458d38";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./src/styles/tokens.css?v=20261223-a6e2fac",
-  "./src/styles/app.css?v=20261223-a6e2fac",
-  "./src/app.js?v=20261223-a6e2fac",
-  "./src/pwa.js?v=20261223-a6e2fac",
+  "./src/styles/tokens.css?v=20261223-c458d38",
+  "./src/styles/app.css?v=20261223-c458d38",
+  "./src/app.js?v=20261223-c458d38",
+  "./src/pwa.js?v=20261223-c458d38",
   "./src/game/scoring.js",
   "./src/game/state.js",
   "./src/game/words.js",
