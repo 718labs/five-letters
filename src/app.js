@@ -1,3 +1,4 @@
+import './pwa.js?v=20261223-a6e2fac';
 /**
  * Five Letters — Main UI Controller (Five Dice Collection)
  * Pure ES module with zero build step.

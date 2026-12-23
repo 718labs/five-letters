@@ -48,3 +48,16 @@ Live site: https://718labs.github.io/five-letters/
 
 - Decide whether the dictionary should expand beyond the current curated word list.
 - Decide whether Five Letters remains a free traffic/tool product or later joins a paid collection tier.
+
+## PWA (installable)
+- `manifest.webmanifest`: standalone display, theme/background from game
+  tokens, 192/512 `any` icons + 512 `maskable` icon (safe-zone padded).
+- `sw.js`: precaches the app shell (index, versioned CSS/JS, manifest,
+  icons); cache-first static assets, network-first navigation with cache
+  fallback; `skipWaiting`/`clients.claim`; old caches deleted on activate.
+- Cache name is tied to the asset version (`?v=20261223-a6e2fac` in
+  `index.html`): **bump the asset version and the `sw.js` CACHE name
+  together** on every CSS/JS change, or installed PWAs keep stale assets.
+- Install affordance: `beforeinstallprompt` button where supported; iOS
+  Share → Add to Home Screen hint. Dismissible, remembered in
+  localStorage; hidden when already running standalone.
