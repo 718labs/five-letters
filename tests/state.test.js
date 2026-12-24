@@ -140,3 +140,21 @@ test('Pass & Play clamps player count between 2 and 6', () => {
   });
   assert.equal(six.players.length, 6);
 });
+
+test('row advances after each accepted guess; rejected guess explains strict toggle', async () => {
+  const { createGameState, addLetter, submitGuess } = await import('../src/game/state.js');
+  let s = createGameState({ targetWords: ['APPLE'], strictDictionary: true });
+  for (const w of ['ADIEU', 'CRANE']) {
+    for (const ch of w) s = addLetter(s, ch).state;
+    const r = submitGuess(s);
+    assert.equal(r.ok, true, w);
+    s = r.state;
+  }
+  assert.equal(s.players[0].guesses.length, 2);
+  assert.equal(s.players[0].currentInput, '');
+  let s2 = createGameState({ targetWords: ['APPLE'], strictDictionary: true });
+  for (const ch of 'ZZZZZ') s2 = addLetter(s2, ch).state;
+  const r2 = submitGuess(s2);
+  assert.equal(r2.ok, false);
+  assert.match(r2.message, /Strict: ON/);
+});

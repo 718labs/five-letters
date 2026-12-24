@@ -1,16 +1,16 @@
-import './pwa.js?v=20261223-c458d38';
+import './pwa.js?v=20261223-fl02';
 /**
  * Five Letters — Main UI Controller (Five Dice Collection)
  * Pure ES module with zero build step.
  */
 
-import { WORDS } from './game/words.js';
+import { WORDS } from './game/words.js?v=20261223-fl02';
 import {
   addLeaderboardEntries,
   clearLeaderboard,
   loadLeaderboard,
   saveLeaderboard,
-} from './game/scoring.js';
+} from './game/scoring.js?v=20261223-fl02';
 import {
   MIN_PLAYERS,
   MAX_PLAYERS,
@@ -21,7 +21,7 @@ import {
   getStandings,
   removeLetter,
   submitGuess,
-} from './game/state.js';
+} from './game/state.js?v=20261223-fl02';
 
 const STORAGE_KEYS = {
   soloName: 'five_letters_solo_name_v1',
@@ -116,6 +116,9 @@ class SoundEngine {
   }
 
   playTone(freq, durationMs, type = 'triangle', gainPeak = 0.08, delaySec = 0) {
+    try { this.playToneInner(freq, durationMs, type, gainPeak, delaySec); } catch { /* audio must never block play */ }
+  }
+  playToneInner(freq, durationMs, type = 'triangle', gainPeak = 0.08, delaySec = 0) {
     if (appState.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -169,7 +172,7 @@ const appState = {
   soloName: safeGet(STORAGE_KEYS.soloName, 'Player 1') || 'Player 1',
   passCount: 2,
   passNames: loadSavedPassNames(),
-  strictDictionary: safeGet(STORAGE_KEYS.strict, 'true') !== 'false',
+  strictDictionary: safeGet(STORAGE_KEYS.strict, 'false') === 'true',
   muted: safeGet(STORAGE_KEYS.muted, 'false') === 'true',
   leaderboard: loadLeaderboard(window.localStorage),
   confirmClearLeaderboard: false,
@@ -766,8 +769,8 @@ function handleLetterInput(key) {
     if (!result.ok) {
       appState.shakeRow = rowIdx;
       setToast('error', result.message);
-      sound.invalid();
       render();
+      sound.invalid();
       window.setTimeout(() => {
         appState.shakeRow = -1;
       }, 420);
@@ -780,17 +783,17 @@ function handleLetterInput(key) {
 
     if (result.solved) {
       setToast('success', `Solved in ${rowIdx + 1}/6!`);
-      sound.win();
     } else if (result.finished) {
       const target = appState.game.lastResult?.word ?? '';
       setToast('error', `Out of guesses — the word was ${target}.`);
-      sound.miss();
     } else {
       setToast('idle', '');
-      sound.reveal(hasExact);
     }
 
     render();
+    if (result.solved) sound.win();
+    else if (result.finished) sound.miss();
+    else sound.reveal(hasExact);
     window.setTimeout(() => {
       appState.revealRow = -1;
       if (result.gameOver) {

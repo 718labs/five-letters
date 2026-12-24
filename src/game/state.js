@@ -181,7 +181,7 @@ export function submitGuess(state) {
       state,
       ok: false,
       error: 'not_in_dictionary',
-      message: `"${guess}" is not in the word list.`,
+      message: `"${guess}" isn't in the word list. Edit it, or tap Strict: ON to allow any word.`,
     };
   }
 

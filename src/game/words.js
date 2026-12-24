@@ -85,8 +85,10 @@ const RAW_WORDS = [
   'WOVEN', 'WRIST', 'WRITE', 'WRONG', 'YACHT', 'YIELD', 'YOUNG', 'YOUTH', 'ZEBRA', 'ZESTY'
 ];
 
+const EXTRA_GUESSES = ["ADIEU","OUIJA","SOARE","ROATE","IRATE","ORATE","EERIE","ABIDE","ABODE","ABORT","ABYSS","ACORN","ACTOR"];
 export const WORDS = Array.from(new Set(RAW_WORDS));
-export const WORD_SET = new Set(WORDS);
+export const GUESS_WORDS = Array.from(new Set([...RAW_WORDS, ...EXTRA_GUESSES]));
+export const WORD_SET = new Set(GUESS_WORDS);
 
 /**
  * Normalizes user input to uppercase ASCII letters only.

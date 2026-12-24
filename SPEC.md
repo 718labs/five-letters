@@ -16,7 +16,7 @@ Live site: https://718labs.github.io/five-letters/
 - Exact, present, and absent letter feedback with two-pass duplicate-letter evaluation.
 - Keyboard state precedence: exact over present over absent.
 - Curated built-in dictionary of more than 450 common five-letter words.
-- Optional strict-dictionary guessing.
+- Optional strict-dictionary guessing (off by default; rejection message explains how to edit or turn strict off, so a valid guess outside the list never feels stuck).
 - Scoring of 100 base points plus 25 points per unused guess.
 - Ranked final standings with solved/missed status, target-word reveal, guesses used, score breakdown, and tie support.
 - Unified local Top 10 leaderboard across solo and pass-and-play games.
@@ -55,7 +55,7 @@ Live site: https://718labs.github.io/five-letters/
 - `sw.js`: precaches the app shell (index, versioned CSS/JS, manifest,
   icons); cache-first static assets, network-first navigation with cache
   fallback; `skipWaiting`/`clients.claim`; old caches deleted on activate.
-- Cache name is tied to the asset version (`?v=20261223-c458d38` in
+- Cache name is tied to the asset version (`?v=20261223-fl02` in
   `index.html`): **bump the asset version and the `sw.js` CACHE name
   together** on every CSS/JS change, or installed PWAs keep stale assets.
 - Install affordance:
