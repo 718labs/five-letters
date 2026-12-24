@@ -55,7 +55,7 @@ Live site: https://718labs.github.io/five-letters/
 - `sw.js`: precaches the app shell (index, versioned CSS/JS, manifest,
   icons); cache-first static assets, network-first navigation with cache
   fallback; `skipWaiting`/`clients.claim`; old caches deleted on activate.
-- Cache name is tied to the asset version (`?v=20261223-fl02` in
+- Cache name is tied to the asset version (`?v=20261223-fl03` in
   `index.html`): **bump the asset version and the `sw.js` CACHE name
   together** on every CSS/JS change, or installed PWAs keep stale assets.
 - Install affordance:

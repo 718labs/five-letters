@@ -1,16 +1,16 @@
-import './pwa.js?v=20261223-fl02';
+import './pwa.js?v=20261223-fl03';
 /**
  * Five Letters — Main UI Controller (Five Dice Collection)
  * Pure ES module with zero build step.
  */
 
-import { WORDS } from './game/words.js?v=20261223-fl02';
+import { WORDS } from './game/words.js?v=20261223-fl03';
 import {
   addLeaderboardEntries,
   clearLeaderboard,
   loadLeaderboard,
   saveLeaderboard,
-} from './game/scoring.js?v=20261223-fl02';
+} from './game/scoring.js?v=20261223-fl03';
 import {
   MIN_PLAYERS,
   MAX_PLAYERS,
@@ -21,7 +21,7 @@ import {
   getStandings,
   removeLetter,
   submitGuess,
-} from './game/state.js?v=20261223-fl02';
+} from './game/state.js?v=20261223-fl03';
 
 const STORAGE_KEYS = {
   soloName: 'five_letters_solo_name_v1',
@@ -757,8 +757,9 @@ function handleLetterInput(key) {
     const { state, accepted } = removeLetter(appState.game);
     if (accepted) {
       appState.game = state;
-      sound.tap();
+      if (appState.toast.type === 'error') setToast('idle', '');
       render();
+      sound.tap();
     }
     return;
   }
@@ -807,8 +808,9 @@ function handleLetterInput(key) {
     const { state, accepted } = addLetter(appState.game, key);
     if (accepted) {
       appState.game = state;
-      sound.tap();
+      if (appState.toast.type === 'error') setToast('idle', '');
       render();
+      sound.tap();
     }
   }
 }

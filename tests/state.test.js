@@ -158,3 +158,9 @@ test('row advances after each accepted guess; rejected guess explains strict tog
   assert.equal(r2.ok, false);
   assert.match(r2.message, /Strict: ON/);
 });
+
+test('common guesses CODES/BAKED accepted in strict mode', async () => {
+  const { isValidWord } = await import('../src/game/words.js');
+  for (const w of ['CODES','BAKED','CRANE','CHECK','ADIEU']) assert.equal(isValidWord(w), true, w);
+  assert.equal(isValidWord('ZZZZZ'), false);
+});
